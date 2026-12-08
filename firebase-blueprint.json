@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and dictation workspace preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified user email address.",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Default BCP-47 dictation language code or auto.",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "preferredEngine": {
+          "type": "string",
+          "description": "Preferred speech recognition engine.",
+          "enum": ["gemini-live", "browser-speech"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "preferredEngine", "createdAt", "updatedAt"]
+    },
+    "Transcript": {
+      "title": "Transcript",
+      "description": "A synced dictation and transcription session document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the transcript owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Transcript title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "content": {
+          "type": "string",
+          "description": "Full transcript text body.",
+          "minLength": 0,
+          "maxLength": 200000
+        },
+        "summary": {
+          "type": "string",
+          "description": "Optional summary and action items.",
+          "minLength": 0,
+          "maxLength": 15000
+        },
+        "translatedContent": {
+          "type": "string",
+          "description": "Optional translated transcript text.",
+          "minLength": 0,
+          "maxLength": 200000
+        },
+        "translatedLanguage": {
+          "type": "string",
+          "description": "Language code of translatedContent.",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "language": {
+          "type": "string",
+          "description": "Dictation language BCP-47 code or auto.",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "engine": {
+          "type": "string",
+          "description": "Transcription engine used.",
+          "enum": ["whisper-local", "gemini-live", "gemini-file", "browser-speech", "manual"]
+        },
+        "folder": {
+          "type": "string",
+          "description": "Workspace folder name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Word count of content."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Recorded audio duration in seconds."
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Whether transcript is pinned in sidebar."
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Client Unix epoch milliseconds for offline ordering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "content",
+        "summary",
+        "translatedContent",
+        "translatedLanguage",
+        "language",
+        "engine",
+        "folder",
+        "wordCount",
+        "durationSeconds",
+        "isPinned",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and language/engine preferences, accessible only to the owning user."
+    },
+    "/transcripts/{transcriptId}": {
+      "schema": { "$ref": "#/entities/Transcript" },
+      "description": "Cloud-synced dictation and transcription documents owned by individual users."
+    }
+  }
+}

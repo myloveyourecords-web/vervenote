@@ -1,0 +1,6 @@
+{
+  "name": "VerveNote",
+  "description": "Real-time multilingual dictation and transcription studio with cloud sync and offline access.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
